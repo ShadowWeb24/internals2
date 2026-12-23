@@ -12,7 +12,7 @@ pipeline {
 
         PYTHON = 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
 
-        DOCKER = 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+        DOCKER = 'C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe'
     }
 
     stages {
@@ -27,9 +27,11 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo 'Checking Python installation...'
+
                 bat '"%PYTHON%" --version'
 
                 echo 'Verifying Python syntax...'
+
                 bat '"%PYTHON%" -m py_compile app.py'
 
                 echo 'Python syntax verification successful!'
@@ -39,9 +41,11 @@ pipeline {
         stage('3. Check Docker Installation') {
             steps {
                 echo 'Checking Docker version...'
+
                 bat '"%DOCKER%" --version'
 
                 echo 'Checking Docker engine...'
+
                 bat '"%DOCKER%" info'
             }
         }
@@ -74,6 +78,7 @@ pipeline {
     }
 
     post {
+
         success {
             echo '===================================='
             echo 'PIPELINE EXECUTED SUCCESSFULLY!'
@@ -82,8 +87,10 @@ pipeline {
         }
 
         failure {
+            echo '===================================='
             echo 'PIPELINE FAILED!'
             echo 'Check Jenkins Console Output.'
+            echo '===================================='
         }
 
         always {
